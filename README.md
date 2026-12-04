@@ -20,7 +20,7 @@ The very first build after cloning will likely fail to missing vcpkg dependencie
 
 ## Considerations
 
-DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off [learning DX11 first](https://github.com/yottaawesome/intro-to-dx11-revisited), as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Many new games are still being developed with DX11 as their preferred graphics API.
+DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off [learning DX11 first](https://github.com/yottaawesome/intro-to-dx11-revisited), as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Understand that many new games are still being developed with DX11 as their preferred graphics API, because it still gets the job done.
 
 ## Status
 
