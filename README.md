@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This is an effort at revisiting the source code for [Frank D. Luna's](https://www.d3dcoder.net/default.htm) second edition of [*Introduction to 3D Game Programming with DirectX 12*](https://www.d3dcoder.net/d3d12_v2.htm). Luna's books on DX12 (and its predecessors) are considered the de facto standard reference for learning DX12, and the primary intent here is not so much a revision per se, but to simplify and make the codebase easier to study by adapting the codebase to modern C++ standards and best practices. DirectX 12 is already a very difficult API to work with, and any way we can make it easier to understand is a good thing.
+This is an effort at revisiting the source code for [Frank D. Luna's](https://www.d3dcoder.net/default.htm) second edition of [*Introduction to 3D Game Programming with DirectX 12*](https://www.d3dcoder.net/d3d12_v2.htm). Luna's books on DX12 (and its predecessors) are considered the _de facto_ standard reference for learning DX12, and the primary intent here is not so much a revision per se, but to simplify and make the codebase easier to study by adapting the codebase to modern C++ standards and best practices. DirectX 12 is already a very difficult API to work with, and any way we can make it easier to understand is a good thing.
 
 It should be noted that you _must_ own the book to understand the samples -- the samples are complex (because DX12 itself is complex) and this is not a "tutorialised" version of the book's source code. Having a baseline level of understanding of modern C++ (C++20 and onwards) is also helpful, since C++20 modules are used extensively to eliminate the antiquated header/source file distinction. This implies that if you're looking for C or C-like code for working with DX12, then this repo and book are not for you.
 
@@ -10,7 +10,7 @@ I originally began this effort with the first edition of the book, but have sinc
 
 ## Building and running
 
-Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which can be done via the Visual Studio Installer. I use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them in each project's settings if you don't want to install them.
+Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which are installed via the _MSVC Build Tools for x64/x86 (Preview)_ component in Visual Studio installer. I prefer to use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them in each project's settings if you don't want to install them.
 
 The projects depend on the DirectX 12 Agility nuget package. You can either restore the package manually in your environment or run `.\Restore-NuGetPackages.ps1` from the `src` directory. To test a clean restore, run `.\Restore-NuGetPackages.ps1 -Clean`; the script finds MSBuild through the current environment or Visual Studio's `vswhere.exe`. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples.
 
