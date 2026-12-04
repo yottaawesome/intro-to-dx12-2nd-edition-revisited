@@ -10,15 +10,21 @@ I originally began this effort with the first edition of the book, but have sinc
 
 ## Building and running
 
-Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which can be done via the Visual Studio Installer. I use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them if you don't want to install them. The projects depend on the DirectX 12 Agility nuget package. You can either restore the package manually in your environment or run `.\Restore-NuGetPackages.ps1` from the `src` directory. To test a clean restore, run `.\Restore-NuGetPackages.ps1 -Clean`; the script finds MSBuild through the current environment or Visual Studio's `vswhere.exe`. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples. Symlinks have been used to add resources to each project without duplicating them, this means git must be enabled with symlink mode: `git config --global core.symlinks true`. You may need to enable Windows Developer Mode to allow git to create symlinks without elevation. The very first build after cloning will likely fail to missing vcpkg dependencies -- simply run the build again and it should succeed.
+Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which can be done via the Visual Studio Installer. I use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them in each project's settings if you don't want to install them.
+
+The projects depend on the DirectX 12 Agility nuget package. You can either restore the package manually in your environment or run `.\Restore-NuGetPackages.ps1` from the `src` directory. To test a clean restore, run `.\Restore-NuGetPackages.ps1 -Clean`; the script finds MSBuild through the current environment or Visual Studio's `vswhere.exe`. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples.
+
+Please note that I have used symlinks to add resources to each project without duplicating them or having to mess with each sample's projects directory settings. This means git must be enabled with symlink mode: `git config --global core.symlinks true`. You will likely need to enable Windows Developer Mode to allow git to create symlinks without requiring elevation.
+
+The very first build after cloning will likely fail to missing vcpkg dependencies -- simply run the build again and it should succeed.
 
 ## Considerations
 
-DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off learning DX11 first, as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Many new games are still being developed with DX11 as their preferred graphics API.
+DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off [learning DX11 first](https://github.com/yottaawesome/intro-to-dx11-revisited), as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Many new games are still being developed with DX11 as their preferred graphics API.
 
 ## Status
 
-All projects have been successfully updated and are functional. There are likely some small style changes I've missed here and there, and I'll clean those up as I further review the code and expore the samples.
+All projects have been successfully updated and are functional. There are likely some small style changes I've missed here and there, and I'll clean those up as I further review the code and explore the samples.
 
 * [Common](./src/Shared)
 * [01 - Vector Algebra: XMVECTOR](./src/01/XMVECTOR)
