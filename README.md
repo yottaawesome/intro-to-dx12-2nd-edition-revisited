@@ -16,7 +16,7 @@ The projects depend on the DirectX 12 Agility nuget package. You can either rest
 
 Please note that I have used symlinks to add resources to each project without duplicating them or having to mess with each sample's projects directory settings. This means git must be enabled with symlink mode: `git config --global core.symlinks true`. You will likely need to enable Windows Developer Mode (`Settings > System > Advanced > Developer Mode`) to allow git to create symlinks without requiring elevation.
 
-The very first build after cloning will likely fail to missing vcpkg dependencies -- simply run the build again and it should succeed. This is a vcpkg quirk and not something I have control over.
+The very first build after cloning will likely fail due to missing vcpkg dependencies -- simply run the build again and it should succeed. This is a vcpkg quirk and not something I have control over.
 
 ## Considerations
 
