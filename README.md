@@ -110,3 +110,4 @@ It's unclear what license applies to Luna's code, as no notices are posted anywh
 ## Additional resources
 
 * [Microsoft's DirectX graphics samples](https://github.com/microsoft/DirectX-Graphics-Samples)
+* [Revisited source code for _Introduction to 3D Game Programming with DirectX 11_](https://github.com/yottaawesome/intro-to-dx11-revisited)
