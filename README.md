@@ -6,7 +6,7 @@ This is an effort at revisiting the source code for [Frank D. Luna's](https://ww
 
 It should be noted that you _must_ own the book to understand the samples -- the samples are complex (because DX12 itself is complex) and this is not a "tutorialised" version of the book's source code. Having a baseline level of understanding of modern C++ (C++20 and onwards) is also helpful, since C++20 modules are used extensively to eliminate the antiquated header/source file distinction. This implies that if you're looking for C or C-like code for working with DX12, then this repo and book are not for you.
 
-I originally began this effort with the first edition of the book, but have since moved on to the second edition after I discovered its existence.
+I originally began this effort with the first edition of the book, but moved on to the second edition after I discovered its existence.
 
 ## Building and running
 
