@@ -2,23 +2,29 @@
 
 ## Introduction
 
-This is an effort at revisiting the source code for [Frank D. Luna's](https://www.d3dcoder.net/default.htm) second edition of [*Introduction to 3D Game Programming with DirectX 12*](https://www.d3dcoder.net/d3d12_v2.htm). Luna's books on DX12 (and its predecessors) are considered the de facto standard reference for learning DX12, and the primary intent here is not so much a revision per se, but to simplify and make the codebase easier to study by adapting the codebase to modern C++ standards and best practices. DirectX 12 is already a very difficult API to work with, and any way we can make it easier to understand is a good thing.
+This is an effort at revisiting the source code for [Frank D. Luna's](https://www.d3dcoder.net/default.htm) second edition of [*Introduction to 3D Game Programming with DirectX 12*](https://www.d3dcoder.net/d3d12_v2.htm). Luna's books on DX12 (and its predecessors) are considered the _de facto_ standard reference for learning DX12, and the primary intent here is not so much a revision per se, but to simplify and make the codebase easier to study by adapting the codebase to modern C++ standards and best practices. DirectX 12 is already a very difficult API to work with, and any way we can make it easier to understand is a good thing.
 
-It should be noted that you _must_ own the book to understand the samples -- the samples are complex (because DX12 itself is complex) and this is not a "tutorialised" version of the book's source code. Having a baseline level of understanding of modern C++ (C++20 and onwards) is also helpful, since C++20 modules are used extensively to eliminate the antiquated header/source file distinction. This implies that if you're looking for C or C-like code for working with DX12, then this repo and book are not for you.
+It should be noted that you _must_ own the book to understand the samples -- the samples are complex (because DX12 itself is complex) and this is not a "tutorialised" version of the book's source code. Having a baseline level of understanding of modern C++ (C++20 and onwards) is also helpful, since C++20 modules are used to eliminate the antiquated C header/source file distinction and improve code locality. This implies that if you're looking for C or "C-like C++" code for working with DX12, then this repo and book are not for you.
 
-I originally began this effort with the first edition of the book, but have since moved on to the second edition after I discovered its existence.
+I originally began this effort with the first edition of the book, but moved on to the second edition after I discovered its existence.
 
 ## Building and running
 
-Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which can be done via the Visual Studio Installer. I use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them if you don't want to install them. The projects depend on the DirectX 12 Agility nuget package. You can either restore the package manually in your environment or run `.\Restore-NuGetPackages.ps1` from the `src` directory. To test a clean restore, run `.\Restore-NuGetPackages.ps1 -Clean`; the script finds MSBuild through the current environment or Visual Studio's `vswhere.exe`. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples. Symlinks have been used to add resources to each project without duplicating them, this means git must be enabled with symlink mode: `git config --global core.symlinks true`. You may need to enable Windows Developer Mode to allow git to create symlinks without elevation. The very first build after cloning will likely fail to missing vcpkg dependencies -- simply run the build again and it should succeed.
+Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which are installed via the _MSVC Build Tools for x64/x86 (Preview)_ component in Visual Studio installer. I prefer to use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them in each project's settings if you don't want to install them.
+
+The projects depend on the DirectX 12 Agility nuget package. You can either restore the package manually in your environment or run `.\Restore-NuGetPackages.ps1` from the `src` directory. To test a clean restore, run `.\Restore-NuGetPackages.ps1 -Clean`; the script finds MSBuild through the current environment or Visual Studio's `vswhere.exe`.
+
+Please note that I have used symlinks to add resources to each project without duplicating them or having to mess with each sample's projects directory settings. This means git must be enabled with symlink mode: `git config --global core.symlinks true`. You will likely need to enable Windows Developer Mode (`Settings > System > Advanced > Developer Mode`) to allow git to create symlinks without requiring elevation.
+
+The very first build after cloning will likely fail due to missing vcpkg dependencies -- simply run the build again and it should succeed. This is a vcpkg quirk and not something I have control over. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples.
 
 ## Considerations
 
-DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off learning DX11 first, as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Many new games are still being developed with DX11 as their preferred graphics API.
+DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off [learning DX11 first](https://github.com/yottaawesome/intro-to-dx11-revisited), as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Understand that many new games are still being developed with DX11 as their preferred graphics API, because it still gets the job done.
 
 ## Status
 
-All projects have been successfully updated and are functional. There are likely some small style changes I've missed here and there, and I'll clean those up as I further review the code and expore the samples.
+All projects have been successfully updated and are functional. There are likely some small style changes I've missed here and there, and I'll clean those up as I further review the code and explore the samples.
 
 * [Common](./src/Shared)
 * [01 - Vector Algebra: XMVECTOR](./src/01/XMVECTOR)
@@ -104,3 +110,4 @@ It's unclear what license applies to Luna's code, as no notices are posted anywh
 ## Additional resources
 
 * [Microsoft's DirectX graphics samples](https://github.com/microsoft/DirectX-Graphics-Samples)
+* [Revisited source code for _Introduction to 3D Game Programming with DirectX 11_](https://github.com/yottaawesome/intro-to-dx11-revisited)
