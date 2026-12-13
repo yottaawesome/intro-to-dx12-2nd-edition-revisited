@@ -113,11 +113,11 @@ Most of the code is copyrighted by Frank D. Luna, with the exception of some of 
 
 It's unclear what license applies to Luna's code, as no notices are posted anywhere including on the official site, but given there are various longstanding copies/remixes of Luna's code on Github, I assume the author is OK so long as they retain the copyright notices. Code files I've exclusively authored are copyrighted by me and licensed under the MIT license.
 
+## AI usage disclosure
+
+AI was used for code review after the changes were manually coded to ensure the modernisation didn't introduce bugs or deviate from the original sample's behaviour. AI was also used for certain bulk editing tasks that would be tedious and error prone to do manually, like removing the Win32/x86 build config from all projects.
+
 ## Additional resources
 
 * [Microsoft's DirectX graphics samples](https://github.com/microsoft/DirectX-Graphics-Samples)
 * [Revisited source code for _Introduction to 3D Game Programming with DirectX 11_](https://github.com/yottaawesome/intro-to-dx11-revisited)
-
-## AI usage disclosure
-
-AI was used for code review after the changes were manually coded to ensure the modernisation didn't introduce bugs or deviate from the original sample's behaviour. AI was also used for certain bulk editing tasks that would be tedious and error prone to do manually, like removing the Win32/x86 build config from all projects.
