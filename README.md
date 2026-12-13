@@ -12,13 +12,14 @@ I originally began this effort with the first edition of the book, but moved on 
 
 Microsoft Visual Studio 2026 with the _Desktop development with C++_ and _Game development with C++_ workloads is required. You will also need the preview MSVC tools, which are installed via the _MSVC Build Tools for x64/x86 (Preview)_ component in Visual Studio installer. I prefer to use the preview tools to catch compiler bugs early, but they're not strictly necessary and you can disable them in each project's settings if you don't want to install them.
 
-I strongly recommend using the `Show All Files` setting in Solution Explorer when using the `dx12-2nd-revisited.slnx` solution to explore the samples. This will show you the actual layout of the project files on the directory instead of the default "filtered" view. I don't use Visual Studio filters, as I find them obnoxious to work with.
 
 The projects depend on the DirectX 12 Agility nuget package. You can either restore the package manually in your environment or run `.\Restore-NuGetPackages.ps1` from the `src` directory. To test a clean restore, run `.\Restore-NuGetPackages.ps1 -Clean`; the script finds MSBuild through the current environment or Visual Studio's `vswhere.exe`.
 
 Please note that I have used symlinks to add resources to each project without duplicating them or having to mess with each sample's projects directory settings. This means git must be enabled with symlink mode: `git config --global core.symlinks true`. You will likely need to enable Windows Developer Mode (`Settings > System > Advanced > Developer Mode`) to allow git to create symlinks without requiring elevation.
 
-The very first build after cloning will likely fail due to missing vcpkg dependencies -- simply run the build again and it should succeed. This is a vcpkg quirk and not something I have control over. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples.
+Once, you've satisfied the requirements, you can open and build all the samples at once by opening the `dx12-2nd-revisited.slnx` solution file. The very first build after cloning will likely fail due to missing vcpkg dependencies -- simply run the build again and it should succeed. This is a vcpkg quirk and not something I have control over. **I strongly recommend** using the `Show All Files` setting in Solution Explorer when using `dx12-2nd-revisited.slnx` to explore the samples. This will show you the actual layout of the project files on the disk instead of the default "filtered" view (I don't use Visual Studio filters, as I find them obnoxious to work with).
+
+You obviously must have a GPU with DirectX 12 support to actually run the samples. Most modern GPUs shouldn't have any issues running them, but some integrated GPUs may not support all DX12 features.
 
 x86 is largely dead and irrelevant for Windows games and apps in general. I've thus removed all Win32/x86 build configs and only x64 builds are now supported. 32-bit era macros which have no effect for x64 builds (e.g. `CALLBACK`, `WINAPI`) have been left as-is, but I may eventually opt to remove these too.
 
