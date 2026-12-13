@@ -115,7 +115,7 @@ It's unclear what license applies to Luna's code, as no notices are posted anywh
 
 ## AI usage disclosure
 
-AI was used for code review after the changes were manually coded to ensure the modernisation didn't introduce bugs or deviate from the original sample's behaviour. AI was also used for certain bulk editing tasks that would be tedious and error prone to do manually, like removing the Win32/x86 build config from all projects.
+AI was used for code review after the changes were manually coded to ensure the modernisation didn't introduce bugs or deviate from the original sample's behaviour. AI was also used for certain bulk editing tasks that would be tedious and error prone to do manually, like removing the Win32/x86 build config from all projects. I also used AI for generating the `Clear-SrcX64.ps1` and `Restore-NuGetPackages.ps1` utility scripts, mainly because I hate PowerShell.
 
 ## Additional resources
 
