@@ -67,6 +67,7 @@ All projects have been successfully updated and are functional. There are likely
 
 ## Running summary of changes
 
+* Only x64 builds are now supported. Win32/x86 build configuration has been removed from all projects.
 * The common code has been moved into a shared library `Shared`, which exports the `Shared` module, and which is consumed by the samples. Previously, the common files were included in each project via VCPROJ links, leading to unnecessarily increased build times when building all samples.
 * Ported compiler settings from `c++17` to `c++latest`. This required fixing some compiler errors present in `c++20` and onward, mainly to do with temporaries being passed as arguments to functions.
 * The code has been ported to C++20 modules (with the exception of the first DirectX math related ones), with platform and dependecies exported via modules. This has eliminated the need for separate header and source files, which has improved the code locality and significantly reduced the total LoC.
