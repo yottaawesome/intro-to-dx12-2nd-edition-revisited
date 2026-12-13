@@ -181,8 +181,7 @@ private:
 	{
 		if (ImGui::ImGuiIO& io = ImGui::GetIO(); not io.WantCaptureMouse)
 		{
-			mLastMousePos.x = x;
-			mLastMousePos.y = y;
+			mLastMousePos = { x, y };
 			Win32::SetCapture(mhMainWnd);
 		}
 	}
@@ -194,10 +193,7 @@ private:
 	void OnMouseMove(Win32::WPARAM btnState, int x, int y)override
 	{
 		if (ImGui::ImGuiIO& io = ImGui::GetIO(); not io.WantCaptureMouse)
-		{
-			mLastMousePos.x = x;
-			mLastMousePos.y = y;
-		}
+			mLastMousePos = { x, y };
 	}
 
 	void BuildCbvSrvUavDescriptorHeap()

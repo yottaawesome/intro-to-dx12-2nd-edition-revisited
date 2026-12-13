@@ -78,13 +78,12 @@ private:
         D3DApp::OnResize();
 
         // The window resized, so update the aspect ratio and recompute the projection matrix.
-        auto P = DirectX::XMMATRIX{ 
-            DirectX::XMMatrixPerspectiveFovLH(
+        auto P = DirectX::XMMatrixPerspectiveFovLH(
                 0.25f * MathHelper::Pi, 
                 AspectRatio(), 
                 1.0f, 
                 1000.0f
-            )};
+            );
         DirectX::XMStoreFloat4x4(&mProj, P);
     }
     void Update(const GameTimer& gt)override
@@ -95,15 +94,15 @@ private:
         auto y = mRadius * std::cosf(mPhi);
 
         // Build the view matrix.
-        auto pos = DirectX::XMVECTOR{DirectX::XMVectorSet(x, y, z, 1.0f)};
-        auto target = DirectX::XMVECTOR{DirectX::XMVectorZero()};
-        auto up = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)};
+        auto pos = DirectX::XMVectorSet(x, y, z, 1.0f);
+        auto target = DirectX::XMVectorZero();
+        auto up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
-        auto view = DirectX::XMMATRIX{DirectX::XMMatrixLookAtLH(pos, target, up)};
+        auto view = DirectX::XMMatrixLookAtLH(pos, target, up);
         DirectX::XMStoreFloat4x4(&mView, view);
 
-        auto world = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mWorld)};
-        auto proj = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mProj)};
+        auto world = DirectX::XMLoadFloat4x4(&mWorld);
+        auto proj = DirectX::XMLoadFloat4x4(&mProj);
         auto viewProj = view * proj;
 
         // Update the per-object buffer with the latest world matrix.
@@ -572,7 +571,7 @@ private:
     float mPhi = 0.25f * DirectX::Pi;
     float mRadius = 5.0f;
 
-    Win32::POINT mLastMousePos;
+    Win32::POINT mLastMousePos{};
 
     bool mDrawWireframe = false;
 };
