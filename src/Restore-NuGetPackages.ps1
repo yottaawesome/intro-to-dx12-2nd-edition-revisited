@@ -4,7 +4,7 @@ param(
 	[ValidateNotNullOrEmpty()]
 	[string] $Configuration = 'Debug',
 
-	[ValidateSet('Win32', 'x64', 'ARM64')]
+	[ValidateSet('x64', 'ARM64')]
 	[string] $Platform = 'x64',
 
 	[switch] $Clean
