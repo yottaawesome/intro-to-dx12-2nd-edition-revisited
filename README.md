@@ -18,7 +18,7 @@ Please note that I have used symlinks to add resources to each project without d
 
 The very first build after cloning will likely fail due to missing vcpkg dependencies -- simply run the build again and it should succeed. This is a vcpkg quirk and not something I have control over. It goes without saying that you must have a GPU with DirectX 12 support to actually run the samples.
 
-x86 is largely dead and irrelevant for Windows games and apps in general. I've thus removed all Win32/x86 build configs and only x64 builds are now supported.
+x86 is largely dead and irrelevant for Windows games and apps in general. I've thus removed all Win32/x86 build configs and only x64 builds are now supported. 32-bit era macros which have no effect for x64 builds (e.g. `CALLBACK`, `WINAPI`) have been left as-is, but I may eventually opt to remove these too.
 
 ## Considerations
 
