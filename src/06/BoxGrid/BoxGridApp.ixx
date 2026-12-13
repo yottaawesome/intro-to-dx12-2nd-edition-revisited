@@ -106,9 +106,9 @@ private:
 		auto y = mRadius * std::cosf(mPhi);
 
 		// Build the view matrix.
-		auto pos = DirectX::XMVECTOR{DirectX::XMVectorSet(x, y, z, 1.0f)};
-		auto target = DirectX::XMVECTOR{DirectX::XMVectorZero()};
-		auto up = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)};
+		auto pos = DirectX::XMVectorSet(x, y, z, 1.0f);
+		auto target = DirectX::XMVectorZero();
+		auto up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
 		auto view = DirectX::XMMatrixLookAtLH(pos, target, up);
 		DirectX::XMStoreFloat4x4(&mView, view);

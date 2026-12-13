@@ -49,12 +49,12 @@ export struct MeshGenData
         constexpr auto vMinf3 = DirectX::XMFLOAT3(+fltMax, +fltMax, +fltMax);
         constexpr auto vMaxf3 = DirectX::XMFLOAT3(-fltMax, -fltMax, -fltMax);
 
-        auto vMin = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&vMinf3)};
-        auto vMax = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&vMaxf3)};
+        auto vMin = DirectX::XMLoadFloat3(&vMinf3);
+        auto vMax = DirectX::XMLoadFloat3(&vMaxf3);
 
         for (auto i = 0u; i < meshData.Vertices.size(); ++i)
         {
-            auto P = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&meshData.Vertices[i].Position)};
+            auto P = DirectX::XMLoadFloat3(&meshData.Vertices[i].Position);
 
             vMin = DirectX::XMVectorMin(vMin, P);
             vMax = DirectX::XMVectorMax(vMax, P);
@@ -238,10 +238,10 @@ public:
                 v.TangentU.y = 0.0f;
                 v.TangentU.z = +radius * std::sinf(phi) * std::cosf(theta);
 
-                auto T = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&v.TangentU)};
+                auto T = DirectX::XMLoadFloat3(&v.TangentU);
                 DirectX::XMStoreFloat3(&v.TangentU, DirectX::XMVector3Normalize(T));
 
-                auto p = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&v.Position)};
+                auto p = DirectX::XMLoadFloat3(&v.Position);
                 DirectX::XMStoreFloat3(&v.Normal, DirectX::XMVector3Normalize(p));
 
                 v.TexC.x = theta / DirectX::TwoPi;
@@ -355,10 +355,10 @@ public:
         for (auto i = 0u; i < meshData.Vertices.size(); ++i)
         {
             // Project onto unit sphere.
-            auto n = DirectX::XMVECTOR{DirectX::XMVector3Normalize(DirectX::XMLoadFloat3(&meshData.Vertices[i].Position))};
+            auto n = DirectX::XMVector3Normalize(DirectX::XMLoadFloat3(&meshData.Vertices[i].Position));
 
             // Project onto sphere.
-            auto p = DirectX::XMVECTOR{radius * n};
+            auto p = radius * n;
 
             DirectX::XMStoreFloat3(&meshData.Vertices[i].Position, p);
             DirectX::XMStoreFloat3(&meshData.Vertices[i].Normal, n);
@@ -380,7 +380,7 @@ public:
             meshData.Vertices[i].TangentU.y = 0.0f;
             meshData.Vertices[i].TangentU.z = +radius * sinf(phi) * cosf(theta);
 
-            auto T = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&meshData.Vertices[i].TangentU)};
+            auto T = DirectX::XMLoadFloat3(&meshData.Vertices[i].TangentU);
             DirectX::XMStoreFloat3(&meshData.Vertices[i].TangentU, DirectX::XMVector3Normalize(T));
         }
 
@@ -451,9 +451,9 @@ public:
                 auto dr = bottomRadius - topRadius;
                 auto bitangent = DirectX::XMFLOAT3{ dr * c, -height, dr * s };
 
-                auto T = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&vertex.TangentU) };
-                auto B = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&bitangent) };
-                auto N = DirectX::XMVECTOR{ DirectX::XMVector3Normalize(DirectX::XMVector3Cross(T, B)) };
+                auto T = DirectX::XMLoadFloat3(&vertex.TangentU);
+                auto B = DirectX::XMLoadFloat3(&bitangent);
+                auto N = DirectX::XMVector3Normalize(DirectX::XMVector3Cross(T, B));
                 DirectX::XMStoreFloat3(&vertex.Normal, N);
 
                 meshData.Vertices.push_back(vertex);
@@ -663,24 +663,24 @@ private:
     }
     auto MidPoint(const MeshGenVertex& v0, const MeshGenVertex& v1) -> MeshGenVertex
     {
-        auto p0 = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&v0.Position) };
-        auto p1 = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&v1.Position) };
+        auto p0 = DirectX::XMLoadFloat3(&v0.Position);
+        auto p1 = DirectX::XMLoadFloat3(&v1.Position);
 
-        auto n0 = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&v0.Normal) };
-        auto n1 = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&v1.Normal) };
+        auto n0 = DirectX::XMLoadFloat3(&v0.Normal);
+        auto n1 = DirectX::XMLoadFloat3(&v1.Normal);
 
-        auto tan0 = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&v0.TangentU) };
-        auto tan1 = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&v1.TangentU) };
+        auto tan0 = DirectX::XMLoadFloat3(&v0.TangentU);
+        auto tan1 = DirectX::XMLoadFloat3(&v1.TangentU);
 
-        auto tex0 = DirectX::XMVECTOR{ DirectX::XMLoadFloat2(&v0.TexC) };
-        auto tex1 = DirectX::XMVECTOR{ DirectX::XMLoadFloat2(&v1.TexC) };
+        auto tex0 = DirectX::XMLoadFloat2(&v0.TexC);
+        auto tex1 = DirectX::XMLoadFloat2(&v1.TexC);
 
         // Compute the midpoints of all the attributes.  Vectors need to be normalized
         // since linear interpolating can make them not unit length.  
-        auto pos = DirectX::XMVECTOR{ 0.5f * (p0 + p1) };
-        auto normal = DirectX::XMVECTOR{ DirectX::XMVector3Normalize(0.5f * (n0 + n1)) };
-        auto tangent = DirectX::XMVECTOR{ DirectX::XMVector3Normalize(0.5f * (tan0 + tan1)) };
-        auto tex = DirectX::XMVECTOR{ 0.5f * (tex0 + tex1) };
+        auto pos = 0.5f * (p0 + p1);
+        auto normal = DirectX::XMVector3Normalize(0.5f * (n0 + n1));
+        auto tangent = DirectX::XMVector3Normalize(0.5f * (tan0 + tan1));
+        auto tex = 0.5f * (tex0 + tex1);
 
         auto v = MeshGenVertex{};
         DirectX::XMStoreFloat3(&v.Position, pos);

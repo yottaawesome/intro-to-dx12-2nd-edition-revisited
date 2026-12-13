@@ -426,7 +426,7 @@ private:
         {
             // Create random lengths in [0.25, 1.0].
             auto s = MathHelper::RandF(0.25f, 1.0f);
-            auto v = DirectX::XMVECTOR{s * DirectX::XMVector4Normalize(DirectX::XMLoadFloat4(&mOffsets[i]))};
+            auto v = s * DirectX::XMVector4Normalize(DirectX::XMLoadFloat4(&mOffsets[i]));
             DirectX::XMStoreFloat4(&mOffsets[i], v);
         }
     }

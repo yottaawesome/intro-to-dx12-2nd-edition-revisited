@@ -188,10 +188,10 @@ private:
 
 		mLightRotationAngle += 0.1f * gt.DeltaTime();
 
-		auto R = DirectX::XMMATRIX{ DirectX::XMMatrixRotationY(mLightRotationAngle) };
+		auto R = DirectX::XMMatrixRotationY(mLightRotationAngle);
 		for (int i = 0; i < 3; ++i)
 		{
-			auto lightDir = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mBaseLightDirections[i])};
+			auto lightDir = DirectX::XMLoadFloat3(&mBaseLightDirections[i]);
 			lightDir = DirectX::XMVector3TransformNormal(lightDir, R);
 			DirectX::XMStoreFloat3(&mRotatedLightDirections[i], lightDir);
 		}
@@ -433,7 +433,7 @@ private:
 			if (mat->NumFramesDirty < 1)
 				continue;
 			
-			auto matTransform = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mat->MatTransform)};
+			auto matTransform = DirectX::XMLoadFloat4x4(&mat->MatTransform);
 			auto matData = MaterialData{
 				.DiffuseAlbedo = mat->DiffuseAlbedo,
 				.FresnelR0 = mat->FresnelR0,
@@ -454,16 +454,16 @@ private:
 
 	void UpdateMainPassCB(const GameTimer& gt)
 	{
-		auto view = DirectX::XMMATRIX{ mCamera.GetView() };
-		auto proj = DirectX::XMMATRIX{ mCamera.GetProj() };
+		auto view = mCamera.GetView();
+		auto proj = mCamera.GetProj();
 
-		auto viewProj = DirectX::XMMATRIX{ DirectX::XMMatrixMultiply(view, proj) };
+		auto viewProj = DirectX::XMMatrixMultiply(view, proj);
 		auto detView = DirectX::XMMatrixDeterminant(view);
-		auto invView = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detView, view) };
+		auto invView = DirectX::XMMatrixInverse(&detView, view);
 		auto detProj = DirectX::XMMatrixDeterminant(proj);
-		auto invProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detProj, proj) };
+		auto invProj = DirectX::XMMatrixInverse(&detProj, proj);
 		auto detViewProj = DirectX::XMMatrixDeterminant(viewProj);
-		auto invViewProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detViewProj, viewProj) };
+		auto invViewProj = DirectX::XMMatrixInverse(&detViewProj, viewProj);
 
 		DirectX::XMStoreFloat4x4(&mMainPassCB.gView, DirectX::XMMatrixTranspose(view));
 		DirectX::XMStoreFloat4x4(&mMainPassCB.gInvView, DirectX::XMMatrixTranspose(invView));
@@ -710,23 +710,19 @@ private:
 		DirectX::XMStoreFloat4x4(&texTransform, DirectX::XMMatrixScaling(6.0f, 6.0f, 1.0f));
 		AddRenderItem(RenderLayer::Opaque, worldTransform, texTransform, matLib["stoneFloor"], mGeometries["shapeGeo"].get(), mGeometries["shapeGeo"]->DrawArgs["grid"]);
 
-		auto falledColumnTransform0 = DirectX::XMMATRIX{
-			DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi)*
+		auto falledColumnTransform0 = DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi)*
 			DirectX::XMMatrixRotationY(0.15f * DirectX::Pi)*
 			DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f)*
-			DirectX::XMMatrixTranslation(-3.0f, 0.35f, 3.0f)
-		};
+			DirectX::XMMatrixTranslation(-3.0f, 0.35f, 3.0f);
 			
 		DirectX::XMStoreFloat4x4(&worldTransform, falledColumnTransform0);
 		texTransform = MathHelper::Identity4x4;
 		AddRenderItem(RenderLayer::Opaque, worldTransform, texTransform, matLib["columnRound"], mGeometries["columnRoundBroken"].get(), mGeometries["columnRoundBroken"]->DrawArgs["subset0"]);
 
-		auto falledColumnTransform1 = DirectX::XMMATRIX{
-			DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi) *
+		auto falledColumnTransform1 = DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi) *
 			DirectX::XMMatrixRotationY(0.75f * DirectX::Pi) *
 			DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
-			DirectX::XMMatrixTranslation(1.5f, 0.35f, -4.0f)
-		};
+			DirectX::XMMatrixTranslation(1.5f, 0.35f, -4.0f);
 		DirectX::XMStoreFloat4x4(&worldTransform, falledColumnTransform1);
 		texTransform = MathHelper::Identity4x4;
 		AddRenderItem(RenderLayer::Opaque, worldTransform, texTransform, matLib["columnRound"], mGeometries["columnRoundBroken"].get(), mGeometries["columnRoundBroken"]->DrawArgs["subset0"]);
@@ -795,19 +791,19 @@ private:
 
 	void Pick(int sx, int sy)
 	{
-		auto P = DirectX::XMFLOAT4X4{mCamera.GetProj4x4f()};
+		auto P = mCamera.GetProj4x4f();
 
 		// Compute picking ray in view space.
 		auto vx = (+2.0f * sx / mClientWidth - 1.0f) / P(0, 0);
 		auto vy = (-2.0f * sy / mClientHeight + 1.0f) / P(1, 1);
 
 		// Ray definition in view space.
-		auto rayOriginV = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f)};
-		auto rayDirV = DirectX::XMVECTOR{DirectX::XMVectorSet(vx, vy, 1.0f, 0.0f)};
+		auto rayOriginV = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
+		auto rayDirV = DirectX::XMVectorSet(vx, vy, 1.0f, 0.0f);
 
-		auto V = DirectX::XMMATRIX{mCamera.GetView()};
-		auto detV = DirectX::XMVECTOR{DirectX::XMMatrixDeterminant(V)};
-		auto invView = DirectX::XMMATRIX{DirectX::XMMatrixInverse(&detV, V)};
+		auto V = mCamera.GetView();
+		auto detV = DirectX::XMMatrixDeterminant(V);
+		auto invView = DirectX::XMMatrixInverse(&detV, V);
 
 		// Assume nothing is picked to start, so the picked render-item is invisible.
 		mPickedRitem->Visible = false;
@@ -824,15 +820,15 @@ private:
 			if (ri->Visible == false)
 				continue;
 
-			auto W = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&ri->World)};
-			auto detW = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(W) };
-			auto invWorld = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detW, W) };
+			auto W = DirectX::XMLoadFloat4x4(&ri->World);
+			auto detW = DirectX::XMMatrixDeterminant(W);
+			auto invWorld = DirectX::XMMatrixInverse(&detW, W);
 
 			// Tranform ray from view space to the local space of the mesh.
-			auto toLocal = DirectX::XMMATRIX{DirectX::XMMatrixMultiply(invView, invWorld)};
+			auto toLocal = DirectX::XMMatrixMultiply(invView, invWorld);
 
-			auto rayOriginL = DirectX::XMVECTOR{DirectX::XMVector3TransformCoord(rayOriginV, toLocal)};
-			auto rayDirL = DirectX::XMVECTOR{DirectX::XMVector3TransformNormal(rayDirV, toLocal)};
+			auto rayOriginL = DirectX::XMVector3TransformCoord(rayOriginV, toLocal);
+			auto rayDirL = DirectX::XMVector3TransformNormal(rayDirV, toLocal);
 
 			// Make the ray direction unit length for the intersection tests.
 			rayDirL = DirectX::XMVector3Normalize(rayDirL);
@@ -859,9 +855,9 @@ private:
 				auto i2 = std::uint32_t(ri->BaseVertexLocation + indices[ri->StartIndexLocation + i * 3 + 2]);
 
 				// Vertices for this triangle.
-				auto v0 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&vertices[i0].Pos)};
-				auto v1 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&vertices[i1].Pos)};
-				auto v2 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&vertices[i2].Pos)};
+				auto v0 = DirectX::XMLoadFloat3(&vertices[i0].Pos);
+				auto v1 = DirectX::XMLoadFloat3(&vertices[i1].Pos);
+				auto v2 = DirectX::XMLoadFloat3(&vertices[i2].Pos);
 
 				// We have to iterate over all the triangles of all the objects whose bounds
 				// we hit in order to find the nearest intersection.
@@ -869,8 +865,8 @@ private:
 				if (not DirectX::TriangleTests::Intersects(rayOriginL, rayDirL, v0, v1, v2, t))
 					continue;
 
-				auto hitPosL = DirectX::XMVECTOR{rayOriginL + t * rayDirL};
-				auto hitPosW = DirectX::XMVECTOR{DirectX::XMVector3TransformCoord(hitPosL, W)};
+				auto hitPosL = rayOriginL + t * rayDirL;
+				auto hitPosW = DirectX::XMVector3TransformCoord(hitPosL, W);
 
 				// Take hit position closest to the camera. Do this in world space, as 
 				// we want the nearest hit across all objects in the scene, not just

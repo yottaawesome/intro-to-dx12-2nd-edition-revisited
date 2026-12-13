@@ -125,16 +125,16 @@ public:
 		mNearWindowHeight = 2.0f * mNearZ * std::tanf(0.5f * mFovY);
 		mFarWindowHeight = 2.0f * mFarZ * std::tanf(0.5f * mFovY);
 
-		auto P = DirectX::XMMATRIX{DirectX::XMMatrixPerspectiveFovLH(mFovY, mAspect, mNearZ, mFarZ)};
+		auto P = DirectX::XMMatrixPerspectiveFovLH(mFovY, mAspect, mNearZ, mFarZ);
 		DirectX::XMStoreFloat4x4(&mProj, P);
 	}
 
 	// Define camera space via LookAt parameters.
 	void LookAt(DirectX::FXMVECTOR pos, DirectX::FXMVECTOR target, DirectX::FXMVECTOR worldUp)
 	{
-		auto L = DirectX::XMVECTOR{DirectX::XMVector3Normalize(DirectX::XMVectorSubtract(target, pos))};
-		auto R = DirectX::XMVECTOR{DirectX::XMVector3Normalize(DirectX::XMVector3Cross(worldUp, L))};
-		auto U = DirectX::XMVECTOR{DirectX::XMVector3Cross(L, R)};
+		auto L = DirectX::XMVector3Normalize(DirectX::XMVectorSubtract(target, pos));
+		auto R = DirectX::XMVector3Normalize(DirectX::XMVector3Cross(worldUp, L));
+		auto U = DirectX::XMVector3Cross(L, R);
 
 		DirectX::XMStoreFloat3(&mPosition, pos);
 		DirectX::XMStoreFloat3(&mLook, L);
@@ -146,9 +146,9 @@ public:
 
 	void LookAt(const DirectX::XMFLOAT3& pos, const DirectX::XMFLOAT3& target, const DirectX::XMFLOAT3& up)
 	{
-		auto P = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&pos)};
-		auto T = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&target)};
-		auto U = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&up)};
+		auto P = DirectX::XMLoadFloat3(&pos);
+		auto T = DirectX::XMLoadFloat3(&target);
+		auto U = DirectX::XMLoadFloat3(&up);
 
 		LookAt(P, T, U);
 
@@ -206,7 +206,7 @@ public:
 	{
 		// Rotate up and look vector about the right vector.
 
-		auto R = DirectX::XMMATRIX{DirectX::XMMatrixRotationAxis(DirectX::XMLoadFloat3(&mRight), angle)};
+		auto R = DirectX::XMMatrixRotationAxis(DirectX::XMLoadFloat3(&mRight), angle);
 
 		DirectX::XMStoreFloat3(&mUp, DirectX::XMVector3TransformNormal(DirectX::XMLoadFloat3(&mUp), R));
 		DirectX::XMStoreFloat3(&mLook, DirectX::XMVector3TransformNormal(DirectX::XMLoadFloat3(&mLook), R));
@@ -218,7 +218,7 @@ public:
 	{
 		// Rotate the basis vectors about the world y-axis.
 
-		auto R = DirectX::XMMATRIX{DirectX::XMMatrixRotationY(angle)};
+		auto R = DirectX::XMMatrixRotationY(angle);
 
 		DirectX::XMStoreFloat3(&mRight, DirectX::XMVector3TransformNormal(DirectX::XMLoadFloat3(&mRight), R));
 		DirectX::XMStoreFloat3(&mUp, DirectX::XMVector3TransformNormal(DirectX::XMLoadFloat3(&mUp), R));
@@ -233,10 +233,10 @@ public:
 		if (not mViewDirty)
 			return;
 
-		auto R = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mRight)};
-		auto U = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mUp)};
-		auto L = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mLook)};
-		auto P = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mPosition)};
+		auto R = DirectX::XMLoadFloat3(&mRight);
+		auto U = DirectX::XMLoadFloat3(&mUp);
+		auto L = DirectX::XMLoadFloat3(&mLook);
+		auto P = DirectX::XMLoadFloat3(&mPosition);
 
 		// Keep camera's axes orthogonal to each other and of unit length.
 		L = DirectX::XMVector3Normalize(L);

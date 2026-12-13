@@ -170,7 +170,7 @@ private:
 		auto R = DirectX::XMMatrixRotationY(mLightRotationAngle);
 		for (int i = 0; i < 3; ++i)
 		{
-			auto lightDir = DirectX::XMVECTOR{ DirectX::XMLoadFloat3(&mBaseLightDirections[i]) };
+			auto lightDir = DirectX::XMLoadFloat3(&mBaseLightDirections[i]);
 			lightDir = DirectX::XMVector3TransformNormal(lightDir, R);
 			DirectX::XMStoreFloat3(&mRotatedLightDirections[i], lightDir);
 		}
@@ -474,10 +474,10 @@ private:
 		mEyePos.y = mRadius * std::cosf(mPhi);
 
 		// Build the view matrix.
-		auto pos = DirectX::XMVECTOR{ DirectX::XMVectorSet(mEyePos.x, mEyePos.y, mEyePos.z, 1.0f) };
-		auto target = DirectX::XMVECTOR{ DirectX::XMVectorZero() };
-		auto up = DirectX::XMVECTOR{ DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f) };
-		auto view = DirectX::XMMATRIX{ DirectX::XMMatrixLookAtLH(pos, target, up) };
+		auto pos = DirectX::XMVectorSet(mEyePos.x, mEyePos.y, mEyePos.z, 1.0f);
+		auto target = DirectX::XMVectorZero();
+		auto up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+		auto view = DirectX::XMMatrixLookAtLH(pos, target, up);
 		DirectX::XMStoreFloat4x4(&mView, view);
 	}
 	void UpdatePerObjectCB(const GameTimer& gt)
@@ -515,7 +515,7 @@ private:
 			auto mat = static_cast<Material*>(e.second.get());
 			if (mat->NumFramesDirty < 1)
 				continue;
-			auto matTransform = DirectX::XMMATRIX{ DirectX::XMLoadFloat4x4(&mat->MatTransform) };
+			auto matTransform = DirectX::XMLoadFloat4x4(&mat->MatTransform);
 
 			auto matData = MaterialData{
 				.DiffuseAlbedo = mat->DiffuseAlbedo,
@@ -540,16 +540,16 @@ private:
 	{
 		mMainPassCB = {};
 
-		auto view = DirectX::XMMATRIX{ DirectX::XMLoadFloat4x4(&mView) };
-		auto proj = DirectX::XMMATRIX{ DirectX::XMLoadFloat4x4(&mProj) };
+		auto view = DirectX::XMLoadFloat4x4(&mView);
+		auto proj = DirectX::XMLoadFloat4x4(&mProj);
 
-		auto viewProj = DirectX::XMMATRIX{ DirectX::XMMatrixMultiply(view, proj) };
-		auto detView = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(view) };
-		auto detProj = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(proj) };
-		auto detViewProj = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(viewProj) };
-		auto invView = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detView, view) };
-		auto invProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detProj, proj) };
-		auto invViewProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detViewProj, viewProj) };
+		auto viewProj = DirectX::XMMatrixMultiply(view, proj);
+		auto detView = DirectX::XMMatrixDeterminant(view);
+		auto detProj = DirectX::XMMatrixDeterminant(proj);
+		auto detViewProj = DirectX::XMMatrixDeterminant(viewProj);
+		auto invView = DirectX::XMMatrixInverse(&detView, view);
+		auto invProj = DirectX::XMMatrixInverse(&detProj, proj);
+		auto invViewProj = DirectX::XMMatrixInverse(&detViewProj, viewProj);
 
 		DirectX::XMStoreFloat4x4(&mMainPassCB.gView, DirectX::XMMatrixTranspose(view));
 		DirectX::XMStoreFloat4x4(&mMainPassCB.gInvView, DirectX::XMMatrixTranspose(invView));
@@ -922,8 +922,8 @@ private:
 	{
 		auto& matLib = MaterialLib::GetLib();
 
-		auto texTransform = DirectX::XMFLOAT4X4{ MathHelper::Identity4x4 };
-		auto worldTransform = DirectX::XMFLOAT4X4{ MathHelper::Identity4x4 };
+		auto texTransform = MathHelper::Identity4x4;
+		auto worldTransform = MathHelper::Identity4x4;
 		XMStoreFloat4x4(&texTransform, DirectX::XMMatrixScaling(5.0f, 5.0f, 1.0f));
 		AddWaveRenderItem(
 			RenderLayer::GpuWaves,
@@ -1128,7 +1128,7 @@ private:
 			-0.03f * z * std::cosf(0.1f * x) - 0.3f * std::cosf(0.1f * z),
 			1.0f,
 			-0.3f * std::sinf(0.1f * x) + 0.03f * x * std::sinf(0.1f * z) };
-		auto unitNormal = DirectX::XMVECTOR{ DirectX::XMVector3Normalize(DirectX::XMLoadFloat3(&n)) };
+		auto unitNormal = DirectX::XMVector3Normalize(DirectX::XMLoadFloat3(&n));
 		DirectX::XMStoreFloat3(&n, unitNormal);
 		return n;
 	}

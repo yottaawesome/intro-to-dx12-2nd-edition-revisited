@@ -196,10 +196,10 @@ private:
 
         mLightRotationAngle += 0.1f * gt.DeltaTime();
 
-        auto R = DirectX::XMMATRIX{DirectX::XMMatrixRotationY(mLightRotationAngle)};
+        auto R = DirectX::XMMatrixRotationY(mLightRotationAngle);
         for (int i = 0; i < 3; ++i)
         {
-            auto lightDir = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mBaseLightDirections[i])};
+            auto lightDir = DirectX::XMLoadFloat3(&mBaseLightDirections[i]);
             lightDir = DirectX::XMVector3TransformNormal(lightDir, R);
             DirectX::XMStoreFloat3(&mRotatedLightDirections[i], lightDir);
         }
@@ -475,7 +475,7 @@ private:
             auto mat = static_cast<Material*>(e.second.get());
             if (mat->NumFramesDirty > 0)
             {
-                auto matTransform = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mat->MatTransform)};
+                auto matTransform = DirectX::XMLoadFloat4x4(&mat->MatTransform);
 
                 auto matData = MaterialData{
                     .DiffuseAlbedo = mat->DiffuseAlbedo,
@@ -497,15 +497,15 @@ private:
 
     void UpdateMainPassCB(const GameTimer& gt)
     {
-        auto view = DirectX::XMMATRIX{mCamera.GetView()};
-        auto proj = DirectX::XMMATRIX{mCamera.GetProj()};
-        auto viewProj = DirectX::XMMATRIX{DirectX::XMMatrixMultiply(view, proj)};
-		auto detView = DirectX::XMVECTOR{DirectX::XMMatrixDeterminant(view)};
-        auto invView = DirectX::XMMATRIX{DirectX::XMMatrixInverse(&detView, view)};
-		auto detProj = DirectX::XMVECTOR{DirectX::XMMatrixDeterminant(proj)};
-        auto invProj = DirectX::XMMATRIX{DirectX::XMMatrixInverse(&detProj, proj)};
-		auto detViewProj = DirectX::XMVECTOR{DirectX::XMMatrixDeterminant(viewProj)};
-        auto invViewProj = DirectX::XMMATRIX{DirectX::XMMatrixInverse(&detViewProj, viewProj)};
+        auto view = mCamera.GetView();
+        auto proj = mCamera.GetProj();
+        auto viewProj = DirectX::XMMatrixMultiply(view, proj);
+		auto detView = DirectX::XMMatrixDeterminant(view);
+        auto invView = DirectX::XMMatrixInverse(&detView, view);
+		auto detProj = DirectX::XMMatrixDeterminant(proj);
+        auto invProj = DirectX::XMMatrixInverse(&detProj, proj);
+		auto detViewProj = DirectX::XMMatrixDeterminant(viewProj);
+        auto invViewProj = DirectX::XMMatrixInverse(&detViewProj, viewProj);
 
         DirectX::XMStoreFloat4x4(&mMainPassCB.gView, DirectX::XMMatrixTranspose(view));
         DirectX::XMStoreFloat4x4(&mMainPassCB.gInvView, DirectX::XMMatrixTranspose(invView));
@@ -809,22 +809,18 @@ private:
             mGeometries["shapeGeo"].get(),
             mGeometries["shapeGeo"]->DrawArgs["grid"]);
 
-        auto falledColumnTransform0 = DirectX::XMMATRIX{
-            DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi)*
+        auto falledColumnTransform0 = DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi)*
             DirectX::XMMatrixRotationY(0.15f * DirectX::Pi)*
             DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f)*
-            DirectX::XMMatrixTranslation(-3.0f, 0.35f, 3.0f)
-        };
+            DirectX::XMMatrixTranslation(-3.0f, 0.35f, 3.0f);
         DirectX::XMStoreFloat4x4(&worldTransform, falledColumnTransform0);
         texTransform = MathHelper::Identity4x4;
         AddRenderItem(RenderLayer::Opaque, worldTransform, texTransform, matLib["columnRound"], mGeometries["columnRoundBroken"].get(), mGeometries["columnRoundBroken"]->DrawArgs["subset0"]);
 
-        auto falledColumnTransform1 = DirectX::XMMATRIX{
-            DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi) *
+        auto falledColumnTransform1 = DirectX::XMMatrixRotationZ(-0.54f * DirectX::Pi) *
             DirectX::XMMatrixRotationY(0.75f * DirectX::Pi) *
             DirectX::XMMatrixScaling(1.0f, 1.0f, 1.0f) *
-            DirectX::XMMatrixTranslation(1.5f, 0.35f, -4.0f)
-        };
+            DirectX::XMMatrixTranslation(1.5f, 0.35f, -4.0f);
         DirectX::XMStoreFloat4x4(&worldTransform, falledColumnTransform1);
         texTransform = MathHelper::Identity4x4;
         AddRenderItem(RenderLayer::Opaque, worldTransform, texTransform, matLib["columnRound"], mGeometries["columnRoundBroken"].get(), mGeometries["columnRoundBroken"]->DrawArgs["subset0"]);

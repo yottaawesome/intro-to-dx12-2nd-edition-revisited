@@ -86,10 +86,10 @@ public:
 		// Inverse-transpose is just applied to normals.  So zero out 
 		// translation row so that it doesn't get into our inverse-transpose
 		// calculation--we don't want the inverse-transpose of the translation.
-		auto A = DirectX::XMMATRIX{ M };
+		auto A = M;
 		A.r[3] = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
 
-		auto det = DirectX::XMVECTOR{DirectX::XMMatrixDeterminant(A)};
+		auto det = DirectX::XMMatrixDeterminant(A);
 		return DirectX::XMMatrixTranspose(DirectX::XMMatrixInverse(&det, A));
 	}
 
@@ -102,16 +102,14 @@ public:
 
 	static auto RandUnitVec3() -> DirectX::XMVECTOR
 	{
-		auto One = DirectX::XMVECTOR{DirectX::XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f)};
-		auto Zero = DirectX::XMVECTOR{DirectX::XMVectorZero()};
+		auto One = DirectX::XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+		auto Zero = DirectX::XMVectorZero();
 
 		// Keep trying until we get a point on/in the sphere.
 		while (true)
 		{
 			// Generate random point in the cube [-1,1]^3.
-			auto v = DirectX::XMVECTOR{
-				DirectX::XMVectorSet(MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), 0.0f)
-			};
+			auto v = DirectX::XMVectorSet(MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), 0.0f);
 
 			// Ignore points outside the unit sphere in order to get an even distribution 
 			// over the unit sphere.  Otherwise points will clump more on the sphere near 
@@ -125,15 +123,14 @@ public:
 
 	static auto RandHemisphereUnitVec3(DirectX::XMVECTOR n) -> DirectX::XMVECTOR
 	{
-		auto One = DirectX::XMVECTOR{DirectX::XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f)};
-		auto Zero = DirectX::XMVECTOR{DirectX::XMVectorZero()};
+		auto One = DirectX::XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+		auto Zero = DirectX::XMVectorZero();
 
 		// Keep trying until we get a point on/in the hemisphere.
 		while (true)
 		{
 			// Generate random point in the cube [-1,1]^3.
-			auto v = DirectX::XMVECTOR{
-				DirectX::XMVectorSet(MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), 0.0f)};
+			auto v = DirectX::XMVectorSet(MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), MathHelper::RandF(-1.0f, 1.0f), 0.0f);
 
 			// Ignore points outside the unit sphere in order to get an even distribution 
 			// over the unit sphere.  Otherwise points will clump more on the sphere near 

@@ -460,7 +460,7 @@ private:
 			instanceDescs[i].AccelerationStructure = blasGpuAddress;
 			instanceDescs[i].InstanceID = i; // for shader SV_InstanceID
 			instanceDescs[i].Flags = D3D12::D3D12_RAYTRACING_INSTANCE_FLAGS::D3D12_RAYTRACING_INSTANCE_FLAG_NONE;
-			auto worldTransform = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mInstances[i].Transform)};
+			auto worldTransform = DirectX::XMLoadFloat4x4(&mInstances[i].Transform);
 			DirectX::XMStoreFloat3x4(reinterpret_cast<DirectX::XMFLOAT3X4*>(instanceDescs[i].Transform), worldTransform);
 		}
 

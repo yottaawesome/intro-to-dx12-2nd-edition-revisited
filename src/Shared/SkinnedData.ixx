@@ -43,20 +43,20 @@ export struct BoneAnimation
 	{
 		if (t <= Keyframes.front().TimePos)
 		{
-			auto S = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes.front().Scale)};
-			auto P = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes.front().Translation)};
-			auto Q = DirectX::XMVECTOR{DirectX::XMLoadFloat4(&Keyframes.front().RotationQuat)};
+			auto S = DirectX::XMLoadFloat3(&Keyframes.front().Scale);
+			auto P = DirectX::XMLoadFloat3(&Keyframes.front().Translation);
+			auto Q = DirectX::XMLoadFloat4(&Keyframes.front().RotationQuat);
 
-			auto zero = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f)};
+			auto zero = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
 			DirectX::XMStoreFloat4x4(&M, DirectX::XMMatrixAffineTransformation(S, zero, Q, P));
 		}
 		else if (t >= Keyframes.back().TimePos)
 		{
-			auto S = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes.back().Scale)};
-			auto P = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes.back().Translation)};
-			auto Q = DirectX::XMVECTOR{DirectX::XMLoadFloat4(&Keyframes.back().RotationQuat)};
+			auto S = DirectX::XMLoadFloat3(&Keyframes.back().Scale);
+			auto P = DirectX::XMLoadFloat3(&Keyframes.back().Translation);
+			auto Q = DirectX::XMLoadFloat4(&Keyframes.back().RotationQuat);
 
-			auto zero = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f)};
+			auto zero = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
 			DirectX::XMStoreFloat4x4(&M, DirectX::XMMatrixAffineTransformation(S, zero, Q, P));
 		}
 		else
@@ -68,20 +68,20 @@ export struct BoneAnimation
 
 				auto lerpPercent = (t - Keyframes[i].TimePos) / (Keyframes[i + 1].TimePos - Keyframes[i].TimePos);
 
-				auto s0 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes[i].Scale)};
-				auto s1 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes[i + 1].Scale)};
+				auto s0 = DirectX::XMLoadFloat3(&Keyframes[i].Scale);
+				auto s1 = DirectX::XMLoadFloat3(&Keyframes[i + 1].Scale);
 
-				auto p0 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes[i].Translation)};
-				auto p1 = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&Keyframes[i + 1].Translation)};
+				auto p0 = DirectX::XMLoadFloat3(&Keyframes[i].Translation);
+				auto p1 = DirectX::XMLoadFloat3(&Keyframes[i + 1].Translation);
 
-				auto q0 = DirectX::XMVECTOR{DirectX::XMLoadFloat4(&Keyframes[i].RotationQuat)};
-				auto q1 = DirectX::XMVECTOR{DirectX::XMLoadFloat4(&Keyframes[i + 1].RotationQuat)};
+				auto q0 = DirectX::XMLoadFloat4(&Keyframes[i].RotationQuat);
+				auto q1 = DirectX::XMLoadFloat4(&Keyframes[i + 1].RotationQuat);
 
-				auto S = DirectX::XMVECTOR{DirectX::XMVectorLerp(s0, s1, lerpPercent)};
-				auto P = DirectX::XMVECTOR{DirectX::XMVectorLerp(p0, p1, lerpPercent)};
-				auto Q = DirectX::XMVECTOR{DirectX::XMQuaternionSlerp(q0, q1, lerpPercent)};
+				auto S = DirectX::XMVectorLerp(s0, s1, lerpPercent);
+				auto P = DirectX::XMVectorLerp(p0, p1, lerpPercent);
+				auto Q = DirectX::XMQuaternionSlerp(q0, q1, lerpPercent);
 
-				auto zero = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f)};
+				auto zero = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
 				DirectX::XMStoreFloat4x4(&M, DirectX::XMMatrixAffineTransformation(S, zero, Q, P));
 
 				break;
@@ -185,12 +185,12 @@ public:
 		// Now find the toRootTransform of the children.
 		for (auto i = 1u; i < numBones; ++i)
 		{
-			auto toParent = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&toParentTransforms[i])};
+			auto toParent = DirectX::XMLoadFloat4x4(&toParentTransforms[i]);
 
 			auto parentIndex = int{ mBoneHierarchy[i] };
-			auto parentToRoot = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&toRootTransforms[parentIndex])};
+			auto parentToRoot = DirectX::XMLoadFloat4x4(&toRootTransforms[parentIndex]);
 
-			auto toRoot = DirectX::XMMATRIX{DirectX::XMMatrixMultiply(toParent, parentToRoot)};
+			auto toRoot = DirectX::XMMatrixMultiply(toParent, parentToRoot);
 
 			DirectX::XMStoreFloat4x4(&toRootTransforms[i], toRoot);
 		}
@@ -198,9 +198,9 @@ public:
 		// Premultiply by the bone offset transform to get the final transform.
 		for (auto i = 0u; i < numBones; ++i)
 		{
-			auto offset = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mBoneOffsets[i])};
-			auto toRoot = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&toRootTransforms[i])};
-			auto finalTransform = DirectX::XMMATRIX{DirectX::XMMatrixMultiply(offset, toRoot)};
+			auto offset = DirectX::XMLoadFloat4x4(&mBoneOffsets[i]);
+			auto toRoot = DirectX::XMLoadFloat4x4(&toRootTransforms[i]);
+			auto finalTransform = DirectX::XMMatrixMultiply(offset, toRoot);
 			DirectX::XMStoreFloat4x4(&finalTransforms[i], DirectX::XMMatrixTranspose(finalTransform));
 		}
 	}

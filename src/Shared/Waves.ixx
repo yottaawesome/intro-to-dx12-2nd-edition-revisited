@@ -155,11 +155,11 @@ public:
                     mNormals[i * mNumCols + j].y = 2.0f * mSpatialStep;
                     mNormals[i * mNumCols + j].z = b - t;
 
-                    auto n = DirectX::XMVECTOR{ DirectX::XMVector3Normalize(XMLoadFloat3(&mNormals[i * mNumCols + j])) };
+                    auto n = DirectX::XMVector3Normalize(XMLoadFloat3(&mNormals[i * mNumCols + j]));
                     DirectX::XMStoreFloat3(&mNormals[i * mNumCols + j], n);
 
                     mTangentX[i * mNumCols + j] = DirectX::XMFLOAT3(2.0f * mSpatialStep, r - l, 0.0f);
-                    auto T = DirectX::XMVECTOR{ DirectX::XMVector3Normalize(XMLoadFloat3(&mTangentX[i * mNumCols + j])) };
+                    auto T = DirectX::XMVector3Normalize(XMLoadFloat3(&mTangentX[i * mNumCols + j]));
                     DirectX::XMStoreFloat3(&mTangentX[i * mNumCols + j], T);
                 }
             });

@@ -150,7 +150,7 @@ private:
 		D3DApp::OnResize();
 
 		// The window resized, so update the aspect ratio and recompute the projection matrix.
-		auto P = DirectX::XMMATRIX{DirectX::XMMatrixPerspectiveFovLH(0.25f * MathHelper::Pi, AspectRatio(), 1.0f, 1000.0f)};
+		auto P = DirectX::XMMatrixPerspectiveFovLH(0.25f * MathHelper::Pi, AspectRatio(), 1.0f, 1000.0f);
 		DirectX::XMStoreFloat4x4(&mProj, P);
 	}
 
@@ -178,7 +178,7 @@ private:
 
 		mLightRotationAngle += 0.1f * gt.DeltaTime();
 
-		auto R = DirectX::XMMATRIX{DirectX::XMMatrixRotationY(mLightRotationAngle)};
+		auto R = DirectX::XMMatrixRotationY(mLightRotationAngle);
 		for (int i = 0; i < 3; ++i)
 		{
 			DirectX::XMVECTOR lightDir = DirectX::XMLoadFloat3(&mBaseLightDirections[i]);
@@ -398,10 +398,10 @@ private:
 		mEyePos.y = mRadius * std::cosf(mPhi);
 
 		// Build the view matrix.
-		auto pos = DirectX::XMVECTOR{ DirectX::XMVectorSet(mEyePos.x, mEyePos.y, mEyePos.z, 1.0f) };
-		auto target = DirectX::XMVECTOR{DirectX::XMVectorZero()};
-		auto up = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)};
-		auto view = DirectX::XMMATRIX{DirectX::XMMatrixLookAtLH(pos, target, up)};
+		auto pos = DirectX::XMVectorSet(mEyePos.x, mEyePos.y, mEyePos.z, 1.0f);
+		auto target = DirectX::XMVectorZero();
+		auto up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+		auto view = DirectX::XMMatrixLookAtLH(pos, target, up);
 		DirectX::XMStoreFloat4x4(&mView, view);
 	}
 
@@ -433,7 +433,7 @@ private:
 			auto mat = static_cast<Material*>(e.second.get());
 			if (mat->NumFramesDirty < 1)
 				continue;
-			auto matTransform = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mat->MatTransform)};
+			auto matTransform = DirectX::XMLoadFloat4x4(&mat->MatTransform);
 			auto matData = MaterialData{
 				.DiffuseAlbedo = mat->DiffuseAlbedo,
 				.FresnelR0 = mat->FresnelR0,
@@ -450,15 +450,15 @@ private:
 	{
 		mMainPassCB = {};
 
-		auto view = DirectX::XMMATRIX{ DirectX::XMLoadFloat4x4(&mView) };
-		auto proj = DirectX::XMMATRIX{ DirectX::XMLoadFloat4x4(&mProj) };
-		auto viewProj = DirectX::XMMATRIX{ DirectX::XMMatrixMultiply(view, proj) };
-		auto detView = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(view) };
-		auto invView = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detView, view) };
-		auto detProj = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(proj) };
-		auto invProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detProj, proj) };
-		auto detViewProj = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(viewProj) };
-		auto invViewProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detViewProj, viewProj) };
+		auto view = DirectX::XMLoadFloat4x4(&mView);
+		auto proj = DirectX::XMLoadFloat4x4(&mProj);
+		auto viewProj = DirectX::XMMatrixMultiply(view, proj);
+		auto detView = DirectX::XMMatrixDeterminant(view);
+		auto invView = DirectX::XMMatrixInverse(&detView, view);
+		auto detProj = DirectX::XMMatrixDeterminant(proj);
+		auto invProj = DirectX::XMMatrixInverse(&detProj, proj);
+		auto detViewProj = DirectX::XMMatrixDeterminant(viewProj);
+		auto invViewProj = DirectX::XMMatrixInverse(&detViewProj, viewProj);
 
 		DirectX::XMStoreFloat4x4(&mMainPassCB.gView, DirectX::XMMatrixTranspose(view));
 		DirectX::XMStoreFloat4x4(&mMainPassCB.gInvView, DirectX::XMMatrixTranspose(invView));
@@ -860,7 +860,7 @@ private:
 			1.0f,
 			-0.3f * std::sinf(0.1f * x) + 0.03f * x * std::sinf(0.1f * z) 
 		};
-		auto unitNormal = DirectX::XMVECTOR{DirectX::XMVector3Normalize(DirectX::XMLoadFloat3(&n))};
+		auto unitNormal = DirectX::XMVector3Normalize(DirectX::XMLoadFloat3(&n));
 		DirectX::XMStoreFloat3(&n, unitNormal);
 		return n;
 	}

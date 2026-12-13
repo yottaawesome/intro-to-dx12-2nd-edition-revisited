@@ -204,10 +204,10 @@ private:
 
         mLightRotationAngle += 0.1f * gt.DeltaTime();
 
-        auto R = DirectX::XMMATRIX{ DirectX::XMMatrixRotationY(mLightRotationAngle) };
+        auto R = DirectX::XMMatrixRotationY(mLightRotationAngle);
         for (int i = 0; i < 3; ++i)
         {
-            auto lightDir = DirectX::XMVECTOR{DirectX::XMLoadFloat3(&mBaseLightDirections[i])};
+            auto lightDir = DirectX::XMLoadFloat3(&mBaseLightDirections[i]);
             lightDir = DirectX::XMVector3TransformNormal(lightDir, R);
             DirectX::XMStoreFloat3(&mRotatedLightDirections[i], lightDir);
         }
@@ -423,9 +423,9 @@ private:
 
     void UpdateInstanceData(const GameTimer& gt)
     {
-        auto view = DirectX::XMMATRIX{ mCamera.GetView() };
+        auto view = mCamera.GetView();
         auto detView = DirectX::XMMatrixDeterminant(view);
-        auto invView = DirectX::XMMATRIX{DirectX::XMMatrixInverse(&detView, view)};
+        auto invView = DirectX::XMMatrixInverse(&detView, view);
 
         auto currInstanceBuffer = mCurrFrameResource->InstanceBuffer.get();
         for (auto& e : mRitemLayer[(int)RenderLayer::OpaqueInstanced])
@@ -435,12 +435,12 @@ private:
 
             for (auto i = 0u; i < (std::uint32_t)instanceData.size(); ++i)
             {
-                auto world = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&instanceData[i].World)};
-                auto texTransform = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&instanceData[i].TexTransform)};
+                auto world = DirectX::XMLoadFloat4x4(&instanceData[i].World);
+                auto texTransform = DirectX::XMLoadFloat4x4(&instanceData[i].TexTransform);
                 auto detWorld = DirectX::XMMatrixDeterminant(world);
-                auto invWorld = DirectX::XMMATRIX{DirectX::XMMatrixInverse(&detWorld, world)};
+                auto invWorld = DirectX::XMMatrixInverse(&detWorld, world);
                 // View space to the object's local space.
-                auto viewToLocal = DirectX::XMMATRIX{DirectX::XMMatrixMultiply(invView, invWorld)};
+                auto viewToLocal = DirectX::XMMatrixMultiply(invView, invWorld);
 
                 // Transform the camera frustum from view space to the object's local space.
                 auto localSpaceFrustum = DirectX::BoundingFrustum{};
@@ -494,7 +494,7 @@ private:
                 .NormalMapIndex = static_cast<std::uint32_t>(mat->NormalBindlessIndex),
                 .GlossHeightAoMapIndex = static_cast<std::uint32_t>(mat->GlossHeightAoBindlessIndex),
             };
-            auto matTransform = DirectX::XMMATRIX{ DirectX::XMLoadFloat4x4(&mat->MatTransform) };
+            auto matTransform = DirectX::XMLoadFloat4x4(&mat->MatTransform);
             DirectX::XMStoreFloat4x4(&matData.MatTransform, DirectX::XMMatrixTranspose(matTransform));
 
             currMaterialBuffer->CopyData(mat->MatIndex, matData);
@@ -505,16 +505,16 @@ private:
     }
     void UpdateMainPassCB(const GameTimer& gt)
     {
-        auto view = DirectX::XMMATRIX{mCamera.GetView()};
-        auto proj = DirectX::XMMATRIX{mCamera.GetProj()};
+        auto view = mCamera.GetView();
+        auto proj = mCamera.GetProj();
 
-        auto viewProj = DirectX::XMMATRIX{ DirectX::XMMatrixMultiply(view, proj) };
-        auto detView = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(view) };
-        auto invView = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detView, view) };
-        auto detProj = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(proj) };
-        auto invProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detProj, proj) };
-        auto detViewProj = DirectX::XMVECTOR{ DirectX::XMMatrixDeterminant(viewProj) };
-        auto invViewProj = DirectX::XMMATRIX{ DirectX::XMMatrixInverse(&detViewProj, viewProj) };
+        auto viewProj = DirectX::XMMatrixMultiply(view, proj);
+        auto detView = DirectX::XMMatrixDeterminant(view);
+        auto invView = DirectX::XMMatrixInverse(&detView, view);
+        auto detProj = DirectX::XMMatrixDeterminant(proj);
+        auto invProj = DirectX::XMMatrixInverse(&detProj, proj);
+        auto detViewProj = DirectX::XMMatrixDeterminant(viewProj);
+        auto invViewProj = DirectX::XMMatrixInverse(&detViewProj, viewProj);
 
         DirectX::XMStoreFloat4x4(&mMainPassCB.gView, DirectX::XMMatrixTranspose(view));
         DirectX::XMStoreFloat4x4(&mMainPassCB.gInvView, DirectX::XMMatrixTranspose(invView));

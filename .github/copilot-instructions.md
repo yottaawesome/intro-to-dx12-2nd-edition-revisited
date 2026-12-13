@@ -45,5 +45,6 @@ msbuild .\06\Box\Box.vcxproj /t:Clean /p:Configuration=Debug /p:Platform=x64 /v:
 - Keep new source/resource entries synchronized with the owning `.vcxproj` and `.vcxproj.filters`. Preserve resource symlinks rather than replacing them with duplicated files.
 - Sample app constructors call their private `Initialize()` override. `main.cpp` uses a function-try-block, constructs the app, calls `Run()`, and reports exceptions through `ShowErrorMessage`; preserve this single-stage initialization and exception-based failure model.
 - Follow the repository's modernization style in touched code: `auto` with braced/designated initialization where practical, trailing return types for value-returning functions, fixed-width integer types, `std::array`, `constexpr`, and alternative tokens such as `not`.
+- Use full AAA for DirectXMath expression results: write `auto value = DirectX::XM...` rather than wrapping a single expression in `XMVECTOR{...}`, `XMMATRIX{...}`, or `XMFLOAT*{...}`. Keep the explicit type for genuine empty or component-wise construction.
 - Each Direct3D sample exports `D3D12SDKVersion` and `D3D12SDKPath` from `main.cpp`. When updating `Microsoft.Direct3D.D3D12` in `Directory.Packages.props`, update every sample's exported SDK version to match.
 - Preserve existing Frank D. Luna and Microsoft copyright notices when moving or adapting source.

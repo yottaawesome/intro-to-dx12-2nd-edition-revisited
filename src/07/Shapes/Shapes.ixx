@@ -151,7 +151,7 @@ private:
         D3DApp::OnResize();
 
         // The window resized, so update the aspect ratio and recompute the projection matrix.
-        auto P = DirectX::XMMATRIX{DirectX::XMMatrixPerspectiveFovLH(0.25f * MathHelper::Pi, AspectRatio(), 1.0f, 1000.0f)};
+        auto P = DirectX::XMMatrixPerspectiveFovLH(0.25f * MathHelper::Pi, AspectRatio(), 1.0f, 1000.0f);
         DirectX::XMStoreFloat4x4(&mProj, P);
     }
 
@@ -376,10 +376,10 @@ private:
         mEyePos.y = mRadius * std::cosf(mPhi);
 
         // Build the view matrix.
-        auto pos = DirectX::XMVECTOR{DirectX::XMVectorSet(mEyePos.x, mEyePos.y, mEyePos.z, 1.0f)};
-        auto target = DirectX::XMVECTOR{DirectX::XMVectorZero()};
-        auto up = DirectX::XMVECTOR{DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)};
-        auto view = DirectX::XMMATRIX{DirectX::XMMatrixLookAtLH(pos, target, up)};
+        auto pos = DirectX::XMVectorSet(mEyePos.x, mEyePos.y, mEyePos.z, 1.0f);
+        auto target = DirectX::XMVectorZero();
+        auto up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+        auto view = DirectX::XMMatrixLookAtLH(pos, target, up);
         DirectX::XMStoreFloat4x4(&mView, view);
     }
 
@@ -405,8 +405,8 @@ private:
 
     void UpdateMainPassCB(const GameTimer& gt)
     {
-        auto view = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mView)};
-        auto proj = DirectX::XMMATRIX{DirectX::XMLoadFloat4x4(&mProj)};
+        auto view = DirectX::XMLoadFloat4x4(&mView);
+        auto proj = DirectX::XMLoadFloat4x4(&mProj);
         auto viewProj = DirectX::XMMatrixMultiply(view, proj);
 
         DirectX::XMStoreFloat4x4(&mMainPassCB.ViewProj, DirectX::XMMatrixTranspose(viewProj));
