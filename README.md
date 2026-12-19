@@ -24,46 +24,10 @@ x86 is largely dead and irrelevant for Windows games and apps in general. I've t
 
 DX12 is not an API for graphics programming novices or the faint-of-heart. It's low-level, complex, and introduces many pitfalls that would otherwise be abstracted away in its predecessor APIs. If you're a novice at graphics programming, you'll likely be better off [learning DX11 first](https://github.com/yottaawesome/intro-to-dx11-revisited), as it's much nicer to work with and will still teach you the fundamentals of working with graphics APIs. Any concerns you might have that DX11 is out-of-date or "deprecated" should not give you pause: DX11 is still a core component of Windows and Microsoft is not removing it anytime soon, even if it's no longer getting new features. Understand that many new games are still being developed with DX11 as their preferred graphics API, because it still gets the job done.
 
-## Status
+## Project list
 
-All projects have been successfully updated and are functional. There are likely some small style changes I've missed here and there, and I'll clean those up as I further review the code and explore the samples.
+All projects have been successfully updated and are functional. There are likely some small style changes I've missed here and there, and I'll clean those up as I further review the code. See [PROJECTS.md](./PROJECTS.md) for a navigable list.
 
-* [Common](./src/Shared)
-* [01 - Vector Algebra: XMVECTOR](./src/01/XMVECTOR)
-* [02 - Matrix Algebra: XMMATRIX](./src/02/XMMATRIX)
-* [04 - Direct3D Initialization: InitDirect3D](./src/04/InitDirect3D)
-* [06 - Drawing in Direct3D I: Box](./src/06/Box)
-* [06 - Drawing in Direct3D I: BoxGrid](./src/06/BoxGrid)
-* [07 - Drawing in Direct3D II: Shapes](./src/07/Shapes)
-* [07 - Drawing in Direct3D II: Waves](./src/07/Waves)
-* [08 - Lighting: LitShapes](./src/08/LitShapes)
-* [08 - Lighting: LitWaves](./src/08/LitWaves)
-* [09 - Texturing: Crate](./src/09/Crate)
-* [09 - Texturing: TexturedShapes](./src/09/TexturedShapes)
-* [09 - Texturing: TexWaves](./src/09/TexWaves)
-* [10 - Blending: BlendDemo](./src/10/BlendDemo)
-* [11 - Stenciling: Stenciling](./src/11/Stenciling)
-* [12 - The Geometry Shader: BillboardGS](./src/12/BillboardGS)
-* [13 - The Compute Shader: Blur](./src/13/Blur)
-* [13 - The Compute Shader: VecAddCS](./src/13/VecAddCS)
-* [13 - The Compute Shader: WavesCS](./src/13/WavesCS)
-* [14 - The Tesselation Stages: BasicTesselation](./src/14/BasicTesselation)
-* [14 - The Tesselation Stages: BezierPatch](./src/14/BezierPatch)
-* [16 - Instancing and Frustum Culling: InstancingAndCulling](./src/16/InstancingAndCulling)
-* [17 - Picking: Picking](./src/17/Picking)
-* [18 - Cube Mapping: CubeAndNormalMaps](./src/18/CubeAndNormalMaps)
-* [18 - Cube Mapping: DynamicCubeMap](./src/18/DynamicCubeMap)
-* [19 - NormalMapping: DisplacementMapping](./src/19/DisplacementMapping)
-* [20 - Shadow Mapping: Shadows](./src/20/Shadows)
-* [21 - Ambient Occlusion: Ssao](./src/21/Ssao)
-* [22 - Quaternions: QuatApp](./src/22/QuatApp)
-* [23 - Character Animation: SkinnedMesh](./src/23/SkinnedMesh)
-* [24 - Terrain Rendering: Terrain](./src/24/Terrain)
-* [25 - Particle Systems: ParticlesCS](./src/25/ParticlesCS)
-* [26 - Amplification and Mesh Shaders: ParticlesMS](./src/26/ParticlesMS)
-* [26 - Amplification and Mesh Shaders: TerrainMS](./src/26/TerrainMS)
-* [27 - Ray Tracing: HybridRayTracing](./src/27/HybridRayTracing)
-* [27 - Ray Tracing: RayTracingIntro](./src/27/RayTracingIntro)
 
 ## Running summary of changes
 
